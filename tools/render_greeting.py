@@ -210,10 +210,91 @@ def armed_forces_day(out):
     return rf.finish(img, out)
 
 
+def open_book(img, cx, cy, sc=1.0):
+    """Flat open book with page lines and a quill pen resting on it."""
+    d = ImageDraw.Draw(img)
+    w, h = 300 * sc, 190 * sc
+    # cover (rose) slightly larger than pages
+    d.polygon([P(cx, cy + 14 * sc), P(cx - w - 16 * sc, cy - 6 * sc), P(cx - w - 16 * sc, cy - h - 2 * sc),
+               P(cx, cy - h + 22 * sc), P(cx + w + 16 * sc, cy - h - 2 * sc), P(cx + w + 16 * sc, cy - 6 * sc)], fill=ROSE_D)
+    # pages
+    d.polygon([P(cx, cy), P(cx - w, cy - 20 * sc), P(cx - w, cy - h - 16 * sc), P(cx, cy - h + 6 * sc)], fill=(255, 255, 255))
+    d.polygon([P(cx, cy), P(cx + w, cy - 20 * sc), P(cx + w, cy - h - 16 * sc), P(cx, cy - h + 6 * sc)], fill=(250, 244, 238))
+    d.line([P(cx, cy), P(cx, cy - h + 6 * sc)], fill=ROSE_L, width=int(3 * sc * S))
+    # text lines on pages
+    for i in range(6):
+        yo = cy - h + 30 * sc + i * 24 * sc
+        for side in (-1, 1):
+            x1 = cx + side * 34 * sc; x2 = cx + side * (w - 34 * sc)
+            ln = 0.72 if i == 5 else 1.0
+            xa, xb = sorted([x1, x1 + (x2 - x1) * ln])
+            d.rounded_rectangle(P(xa, yo, xb, yo + 7 * sc), radius=3 * S, fill=(214, 222, 210))
+    # quill: long leaf shape leaning across the right page
+    qx, qy = cx + 150 * sc, cy - 40 * sc
+    ang = math.radians(-58); L = 300 * sc; wq = 30 * sc
+    tipx, tipy = qx, qy
+    topx, topy = qx + L * math.cos(ang), qy + L * math.sin(ang)
+    mx, my = (tipx + topx) / 2, (tipy + topy) / 2
+    nx, ny = -math.sin(ang), math.cos(ang)
+    pts = []
+    for t in [i / 20 for i in range(21)]:
+        x = tipx + (topx - tipx) * t; y = tipy + (topy - tipy) * t; k = math.sin(math.pi * min(1, t * 1.15)) * wq
+        pts.append((x + nx * k, y + ny * k))
+    for t in [i / 20 for i in range(20, -1, -1)]:
+        x = tipx + (topx - tipx) * t; y = tipy + (topy - tipy) * t; k = math.sin(math.pi * min(1, t * 1.15)) * wq * 0.55
+        pts.append((x - nx * k, y - ny * k))
+    d.polygon([P(*p) for p in pts], fill=SAGE)
+    d.line([P(tipx, tipy), P(topx, topy)], fill=(70, 90, 66), width=int(3 * sc * S))
+    d.ellipse(P(tipx - 6 * sc, tipy - 6 * sc, tipx + 6 * sc, tipy + 6 * sc), fill=INK)
+    return img
+
+
+def rokeya_day(out):
+    """Begum Rokeya Day (9 Dec): respectful greeting, no selling."""
+    img = Image.new("RGBA", (W, H), CREAM + (255,)); d = ImageDraw.Draw(img)
+    d.rectangle(P(0, 0, W0, 430), fill=SAGE)
+    d.ellipse(P(-220, 300, W0 + 220, 560), fill=SAGE)
+    lg = load_logo(170)
+    d.rounded_rectangle(P(36, 32, 36 + lg.width / S + 24, 32 + lg.height / S + 20), radius=16 * S, fill=(255, 255, 255))
+    img.alpha_composite(lg, (48 * S, 42 * S)); d = ImageDraw.Draw(img)
+    centered(d, 175, "9 December", "Poppins-Medium.ttf", 36, 900, SAGE_L)
+    centered(d, 230, "Begum Rokeya Day", "Poppins-Bold.ttf", 84, 940, "white")
+    centered(d, 347, "Rokeya Dibosh", "Poppins-Medium.ttf", 32, 900, (232, 240, 228))
+    d.ellipse(P(540 - 340, 790 - 200, 540 + 340, 790 + 195), fill=(240, 232, 226))
+    img = open_book(img, 540, 920, 1.0); d = ImageDraw.Draw(img)
+    for (x, y, r) in [(170, 640, 14), (910, 600, 12), (140, 880, 9), (950, 900, 10), (330, 610, 8)]:
+        sparkle(d, x, y, r, GOLD)
+    y = 1010
+    for l in ["Remembering Begum Rokeya, pioneer of", "women's education and rights in Bengal.",
+              "May her light of learning guide us always."]:
+        centered(d, y, l, "Poppins-Regular.ttf", 31, 960, INK); y += 46
+    centered(d, y + 12, "With respect from Everyday Cart", "Poppins-Medium.ttf", 26, 900, ROSE)
+    d.rectangle(P(0, 1250, W0, H0), fill=(255, 255, 255))
+    d.line(P(0, 1250, W0, 1250), fill=ROSE_L, width=3 * S)
+    uf = f("Poppins-Medium.ttf", 25); u = "everydaycart.online"; uw = d.textlength(u, font=uf) / S
+    d.text(P(540 - uw / 2, 1283), u, font=uf, fill=ROSE_D)
+    return rf.finish(img, out)
+
+
+def offer_12_12():
+    """12.12 Year-End Sale 2026 (Sat 12 Dec) offer draft: extra 12% off, code EC1212, 11 to 13 Dec."""
+    HQ = rf.HQ; im = rf.im
+    items = [dict(img=im(HQ + "13.png"), name="Oraimo SpaceBuds Lite", short="SpaceBuds Lite", price=1310, accent=(232, 238, 229)),
+             dict(img=im(HQ + "05.png"), name="Forkan Trolley Luggage", short="Forkan Luggage", price=4000, accent=(246, 228, 230)),
+             dict(img=im(HQ + "27.png"), name="Portable BBQ Grill", short="BBQ Grill", price=5500, accent=(250, 238, 205)),
+             dict(img=im(HQ + "31.png"), name="Massage Gun", short="Massage Gun", price=850, accent=(226, 236, 244))]
+    offer_teaser("01_12_12_teaser", items, 12, "EC1212", "11 to 13 December", big="12.12", sub="YEAR-END SALE",
+                 tag="12.12 SALE")
+    offer_grid("02_12_12_deals", items, 12, "EC1212", "11 to 13 Dec", tag="12.12 SALE", title="12.12 Deals: Extra 12% OFF",
+               word="Extra ")
+
+
 if __name__ == "__main__":
     rf.OUTDIR = sys.argv[1] if len(sys.argv) > 1 else rf.OUTDIR
     os.makedirs(rf.OUTDIR, exist_ok=True)
     if len(sys.argv) > 2 and sys.argv[2] == "1111": offer_11_11()
     elif len(sys.argv) > 2 and sys.argv[2] == "bf": offer_black_friday()
     elif len(sys.argv) > 2 and sys.argv[2] == "afd": armed_forces_day("2026-11-21-armed-forces-day")
-    else: print("usage: render_greeting.py OUTDIR 1111|bf|afd")
+    elif len(sys.argv) > 2 and sys.argv[2] == "rokeya": rokeya_day("2026-12-09-begum-rokeya-day")
+    elif len(sys.argv) > 2 and sys.argv[2] == "1212": offer_12_12()
+    else: print("usage: render_greeting.py OUTDIR 1111|bf|afd|rokeya|1212")
