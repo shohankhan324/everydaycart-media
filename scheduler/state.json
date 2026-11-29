@@ -3474,5 +3474,21 @@
       "at": "2026-11-29T10:30:43+00:00",
       "error": null
     }
+  },
+  "2026-11-29-reel-proove-intro-pro-hello-clear-calls": {
+    "facebook": {
+      "status": "published",
+      "id": "1450340200091073",
+      "url": "https://www.facebook.com/reel/1450340200091073",
+      "at": "2026-11-29T12:30:30+00:00",
+      "error": null
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18059239928607437",
+      "url": "https://www.instagram.com/reel/DgU1YPbJ6ha/",
+      "at": "2026-11-29T12:31:04+00:00",
+      "error": null
+    }
   }
 }
