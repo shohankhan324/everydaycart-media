@@ -1,7 +1,7 @@
 # Everyday Cart daily posting runbook
 
 The owner (Engr Md Shohan Khan) wants Everyday Cart's Facebook Page and Instagram (@everydaycart.bd) to get
-**4 to 5 high-quality image posts plus 1 Reel every day** (reduced from 8 to 10 on 8 Nov 2026 because too many posts a day
+**4 to 5 high-quality image posts every day** (no Reels for now: on 2 Dec 2026 the owner said "For now don't make any reels for everyday cart, just post images"; skip every Reel step below until he says otherwise) (reduced from 8 to 10 on 8 Nov 2026 because too many posts a day
 were splitting reach; fewer, more attractive posts reach more people), prepared and scheduled
 automatically without waiting for his approval. Posts publish themselves through `scheduler/` (GitHub Actions + Meta
 Graph API): adding entries to `scheduler/queue.json` and pushing to `main` is all that is needed.
