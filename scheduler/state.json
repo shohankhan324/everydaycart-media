@@ -3698,5 +3698,21 @@
       "at": "2026-12-01T14:00:35+00:00",
       "error": null
     }
+  },
+  "2026-12-01-oraimo-spacebuds-neo-plus-game-mode-30h": {
+    "facebook": {
+      "status": "published",
+      "id": "1155560334313168_122147865585382754",
+      "url": "https://www.facebook.com/1155560334313168_122147865585382754",
+      "at": "2026-12-01T15:30:21+00:00",
+      "error": null
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18133130164889347",
+      "url": "https://www.instagram.com/p/DgaTi9rGS7T/",
+      "at": "2026-12-01T15:30:31+00:00",
+      "error": null
+    }
   }
 }
