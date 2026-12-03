@@ -3826,5 +3826,19 @@
       "at": "2026-12-03T07:30:36+00:00",
       "error": null
     }
+  },
+  "2026-12-03-smart-led-temperature-bottle-500ml-check-the-lid": {
+    "facebook": {
+      "status": "published",
+      "id": "1155560334313168_122148173583382754",
+      "url": "https://www.facebook.com/1155560334313168_122148173583382754",
+      "at": "2026-12-03T10:30:22+00:00",
+      "error": null
+    },
+    "instagram": {
+      "attempts": 1,
+      "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
+      "status": "retry"
+    }
   }
 }
