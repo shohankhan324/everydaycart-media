@@ -1,5 +1,6 @@
-2026-12-04T10:51:46+00:00 mode=run
-Now 2026-12-04T10:51+00:00 UTC. Due: 1. Upcoming: 2.
-POST 2026-12-04-winter-flask-trio-thermal-bottle-big-mac-cup-tumbler (image, scheduled 2026-12-04T16:30:00+06:00)
-  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
-Next: 2026-12-04-awei-t88-earbuds-under-1000-anc-ipx6 at 2026-12-04T20:00:00+06:00
+2026-12-04T14:00:21+00:00 mode=run
+Now 2026-12-04T14:00+00:00 UTC. Due: 1. Upcoming: 1.
+POST 2026-12-04-awei-t88-earbuds-under-1000-anc-ipx6 (image, scheduled 2026-12-04T20:00:00+06:00)
+  facebook: published https://www.facebook.com/1155560334313168_122148381807382754
+  instagram: ERROR (1/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+Next: 2026-12-04-elephant-plush-18-inch-cosy-winter-hugs at 2026-12-04T21:30:00+06:00
