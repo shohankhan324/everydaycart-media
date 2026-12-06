@@ -4035,5 +4035,19 @@
       "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
       "status": "failed"
     }
+  },
+  "2026-12-06-have-a-good-time-thermal-tumbler-750ml-tea-break": {
+    "facebook": {
+      "status": "published",
+      "id": "1155560334313168_122148742707382754",
+      "url": "https://www.facebook.com/1155560334313168_122148742707382754",
+      "at": "2026-12-06T10:30:20+00:00",
+      "error": null
+    },
+    "instagram": {
+      "attempts": 1,
+      "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
+      "status": "retry"
+    }
   }
 }
