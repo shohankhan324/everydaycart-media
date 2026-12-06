@@ -289,6 +289,89 @@ def offer_12_12():
                word="Extra ")
 
 
+def _header(img, date, title, sub, band=SAGE, sub_fill=(232, 240, 228), date_fill=SAGE_L, title_size=84):
+    d = ImageDraw.Draw(img)
+    d.rectangle(P(0, 0, W0, 430), fill=band)
+    d.ellipse(P(-220, 300, W0 + 220, 560), fill=band)
+    lg = load_logo(170)
+    d.rounded_rectangle(P(36, 32, 36 + lg.width / S + 24, 32 + lg.height / S + 20), radius=16 * S, fill=(255, 255, 255))
+    img.alpha_composite(lg, (48 * S, 42 * S)); d = ImageDraw.Draw(img)
+    centered(d, 175, date, "Poppins-Medium.ttf", 36, 900, date_fill)
+    centered(d, 230, title, "Poppins-Bold.ttf", title_size, 940, "white")
+    centered(d, 347, sub, "Poppins-Medium.ttf", 32, 900, sub_fill)
+    return img
+
+
+def _footer(img, msg, sign, y=1040, step=46, size=31):
+    d = ImageDraw.Draw(img)
+    for l in msg:
+        centered(d, y, l, "Poppins-Regular.ttf", size, 960, INK); y += step
+    centered(d, y + 12, sign, "Poppins-Medium.ttf", 26, 900, ROSE)
+    d.rectangle(P(0, 1250, W0, H0), fill=(255, 255, 255))
+    d.line(P(0, 1250, W0, 1250), fill=ROSE_L, width=3 * S)
+    uf = f("Poppins-Medium.ttf", 25); u = "everydaycart.online"; uw = d.textlength(u, font=uf) / S
+    d.text(P(540 - uw / 2, 1283), u, font=uf, fill=ROSE_D)
+    return img
+
+
+def flower(d, cx, cy, r, petal, centre):
+    for k in range(5):
+        a = math.radians(k * 72 - 90); px, py = cx + r * 0.62 * math.cos(a), cy + r * 0.62 * math.sin(a)
+        d.ellipse(P(px - r * 0.48, py - r * 0.48, px + r * 0.48, py + r * 0.48), fill=petal)
+    d.ellipse(P(cx - r * 0.32, cy - r * 0.32, cx + r * 0.32, cy + r * 0.32), fill=centre)
+
+
+def candle(img, cx, base, h=230, w=86):
+    img = glow(img, cx, base - h - 60, 95, GOLD_L, 160); d = ImageDraw.Draw(img)
+    d.rounded_rectangle(P(cx - w / 2, base - h, cx + w / 2, base), radius=14 * S, fill=(255, 255, 255))
+    d.rounded_rectangle(P(cx - w / 2, base - h, cx - w / 2 + 18, base), radius=9 * S, fill=(236, 228, 220))
+    d.ellipse(P(cx - w / 2, base - h - 12, cx + w / 2, base - h + 12), fill=(246, 240, 234))
+    d.line([P(cx, base - h), P(cx, base - h - 22)], fill=INK, width=int(4 * S))
+    fy = base - h - 30
+    def drop(bx, by, r, hgt, fill):
+        d.ellipse(P(bx - r, by - r, bx + r, by + r), fill=fill)
+        a = math.asin(r / hgt)
+        d.polygon([P(bx - r * math.cos(a), by - r * math.sin(a)), P(bx, by - hgt), P(bx + r * math.cos(a), by - r * math.sin(a))], fill=fill)
+    drop(cx, fy - 22, 26, 80, GOLD); drop(cx, fy - 14, 13, 44, (255, 240, 205))
+    return img
+
+
+def intellectuals_day(out):
+    """Martyred Intellectuals Day (14 Dec): solemn, no selling, no 'happy'."""
+    MUTED = (70, 84, 68)
+    img = Image.new("RGBA", (W, H), CREAM + (255,))
+    img = _header(img, "14 December", "Martyred Intellectuals Day", "Shaheed Buddhijibi Dibosh", band=MUTED,
+                  date_fill=(200, 212, 196), sub_fill=(220, 228, 216), title_size=66)
+    d = ImageDraw.Draw(img)
+    d.ellipse(P(540 - 330, 800 - 190, 540 + 330, 800 + 190), fill=(240, 232, 226))
+    # ground line and candles
+    d.rounded_rectangle(P(270, 930, 810, 950), radius=10 * S, fill=(214, 204, 196))
+    img = candle(img, 440, 930, 170, 70); img = candle(img, 540, 930, 240, 86); img = candle(img, 640, 930, 170, 70)
+    d = ImageDraw.Draw(img)
+    for (x, y, r) in [(330, 928, 34), (750, 928, 34), (290, 940, 24), (790, 940, 24)]:
+        flower(d, x, y, r, (196, 62, 66), GOLD)
+    img = _footer(img, ["We remember with deep respect the teachers,", "writers, doctors and thinkers we lost in 1971.",
+                        "Their sacrifice lights our way."], "In remembrance, Everyday Cart", y=1010)
+    return rf.finish(img, out)
+
+
+def victory_day(out):
+    """Victory Day (16 Dec): proud and respectful, no selling."""
+    img = Image.new("RGBA", (W, H), CREAM + (255,))
+    img = _header(img, "16 December", "Victory Day", "Mohan Bijoy Dibosh", band=BD_GREEN, date_fill=(190, 226, 210),
+                  sub_fill=(214, 238, 226), title_size=92)
+    d = ImageDraw.Draw(img)
+    d.ellipse(P(540 - 340, 790 - 200, 540 + 340, 790 + 195), fill=(240, 232, 226))
+    img = bd_flag(img, 382, 610, 330); d = ImageDraw.Draw(img)
+    for (x, y, r) in [(170, 640, 14), (910, 610, 12), (140, 880, 9), (950, 880, 10), (300, 600, 8)]:
+        sparkle(d, x, y, r, GOLD)
+    for (x, y, r) in [(250, 912, 30), (830, 912, 30), (205, 930, 20), (875, 930, 20)]:
+        flower(d, x, y, r, BD_RED, GOLD)
+    img = _footer(img, ["Saluting the freedom fighters and martyrs", "of 1971 who gave us our independence.",
+                        "Happy Victory Day, Bangladesh!"], "With pride and respect from Everyday Cart", y=1022)
+    return rf.finish(img, out)
+
+
 if __name__ == "__main__":
     rf.OUTDIR = sys.argv[1] if len(sys.argv) > 1 else rf.OUTDIR
     os.makedirs(rf.OUTDIR, exist_ok=True)
@@ -297,4 +380,6 @@ if __name__ == "__main__":
     elif len(sys.argv) > 2 and sys.argv[2] == "afd": armed_forces_day("2026-11-21-armed-forces-day")
     elif len(sys.argv) > 2 and sys.argv[2] == "rokeya": rokeya_day("2026-12-09-begum-rokeya-day")
     elif len(sys.argv) > 2 and sys.argv[2] == "1212": offer_12_12()
+    elif len(sys.argv) > 2 and sys.argv[2] == "intellectuals": intellectuals_day("2026-12-14-martyred-intellectuals-day")
+    elif len(sys.argv) > 2 and sys.argv[2] == "victory": victory_day("2026-12-16-victory-day")
     else: print("usage: render_greeting.py OUTDIR 1111|bf|afd|rokeya|1212")

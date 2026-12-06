@@ -1,6 +1,6 @@
 # 12.12 Year-End Sale offer (DRAFT, not queued)
 
-Status: WAITING FOR OWNER APPROVAL (prepared 29 Nov 2026). Do not queue until approved and the coupon exists on the website.
+Status: WAITING FOR OWNER APPROVAL (prepared 29 Nov 2026, re-checked 6 Dec 2026: all 4 products still in stock in products.json at the same prices; the 6 Dec store sync failed again, so confirm live prices before approving). Do not queue until approved and the coupon exists on the website.
 
 12.12 falls on Saturday 12 December 2026. Suggested sale runs Friday to Sunday.
 
