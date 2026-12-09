@@ -1,5 +1,5 @@
-2026-12-09T14:11:08+00:00 mode=run
-Now 2026-12-09T14:11+00:00 UTC. Due: 1. Upcoming: 3.
+2026-12-09T14:21:50+00:00 mode=run
+Now 2026-12-09T14:21+00:00 UTC. Due: 1. Upcoming: 3.
 POST 2026-12-09-elephant-plush-18-inch-sticker-softest-winter-hug (image, scheduled 2026-12-09T20:00:00+06:00)
-  instagram: ERROR (2/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
 Next: 2026-12-09-awei-ka5-20w-bluetooth-speaker-stall-winter-night-adda at 2026-12-09T21:30:00+06:00
