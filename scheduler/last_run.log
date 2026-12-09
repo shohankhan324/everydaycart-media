@@ -1,5 +1,5 @@
-2026-12-09T03:11:13+00:00 mode=run
-Now 2026-12-09T03:11+00:00 UTC. Due: 1. Upcoming: 7.
+2026-12-09T03:21:54+00:00 mode=run
+Now 2026-12-09T03:21+00:00 UTC. Due: 1. Upcoming: 7.
 POST 2026-12-09-begum-rokeya-day (image, scheduled 2026-12-09T09:00:00+06:00)
-  instagram: ERROR (2/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
 Next: 2026-12-09-oraimo-spacebuds-neo-plus-sticker-games-music-calls at 2026-12-09T11:30:00+06:00
