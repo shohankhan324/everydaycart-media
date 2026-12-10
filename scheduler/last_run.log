@@ -1,5 +1,5 @@
-2026-12-10T15:41:25+00:00 mode=run
-Now 2026-12-10T15:41+00:00 UTC. Due: 1. Upcoming: 2.
+2026-12-10T15:52:21+00:00 mode=run
+Now 2026-12-10T15:52+00:00 UTC. Due: 1. Upcoming: 2.
 POST 2026-12-10-portable-bbq-grill-echo-rooftop-winter-nights (image, scheduled 2026-12-10T21:30:00+06:00)
-  instagram: ERROR (2/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
 Next: 2026-12-14-martyred-intellectuals-day at 2026-12-14T09:00:00+06:00
