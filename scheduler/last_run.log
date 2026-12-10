@@ -1,5 +1,6 @@
-2026-12-10T14:21:48+00:00 mode=run
-Now 2026-12-10T14:21+00:00 UTC. Due: 1. Upcoming: 3.
-POST 2026-12-10-oraimo-spacebuds-lite-earbuds-40-hours-arcade (image, scheduled 2026-12-10T20:00:00+06:00)
-  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
-Next: 2026-12-10-portable-bbq-grill-echo-rooftop-winter-nights at 2026-12-10T21:30:00+06:00
+2026-12-10T15:30:38+00:00 mode=run
+Now 2026-12-10T15:30+00:00 UTC. Due: 1. Upcoming: 2.
+POST 2026-12-10-portable-bbq-grill-echo-rooftop-winter-nights (image, scheduled 2026-12-10T21:30:00+06:00)
+  facebook: published https://www.facebook.com/1155560334313168_122149493883382754
+  instagram: ERROR (1/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+Next: 2026-12-14-martyred-intellectuals-day at 2026-12-14T09:00:00+06:00
