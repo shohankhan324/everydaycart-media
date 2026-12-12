@@ -4497,5 +4497,19 @@
       "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
       "status": "failed"
     }
+  },
+  "2026-12-12-home-helpers-water-pot-silent-alarm-clock-cleaning-gloves-fairy-lights": {
+    "facebook": {
+      "status": "published",
+      "id": "1155560334313168_122149905567382754",
+      "url": "https://www.facebook.com/1155560334313168_122149905567382754",
+      "at": "2026-12-12T15:30:22+00:00",
+      "error": null
+    },
+    "instagram": {
+      "attempts": 1,
+      "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
+      "status": "retry"
+    }
   }
 }
