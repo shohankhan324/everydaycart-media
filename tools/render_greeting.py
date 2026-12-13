@@ -372,6 +372,66 @@ def victory_day(out):
     return rf.finish(img, out)
 
 
+def xmas_tree(img, cx, base, sc=1.0):
+    """Flat Christmas tree: three sage tiers, trunk, gold star, rose and gold baubles."""
+    img = glow(img, cx, base - 570 * sc, 80 * sc, GOLD_L, 150); d = ImageDraw.Draw(img)
+    d.rounded_rectangle(P(cx - 30 * sc, base - 70 * sc, cx + 30 * sc, base), radius=8 * S, fill=(150, 110, 90))
+    tiers = [(base - 60, 250, 190, SAGE), (base - 200, 200, 170, (110, 134, 103)), (base - 330, 150, 170, (124, 148, 116))]
+    for (yb, hw, h, col) in tiers:
+        yb = base - (base - yb) * sc; d.polygon([P(cx - hw * sc, yb), P(cx + hw * sc, yb), P(cx, yb - h * sc - 60 * sc)], fill=col)
+    # garland dots
+    for (yb, hw, h, col) in tiers[:2]:
+        for k in range(1, 6):
+            t = k / 6; x = cx - hw * sc * 0.8 + 1.6 * hw * sc * 0.8 * t; y = base - (base - yb) * sc - 30 * sc - 26 * sc * math.sin(t * math.pi)
+            d.ellipse(P(x - 6 * sc, y - 6 * sc, x + 6 * sc, y + 6 * sc), fill=GOLD_L)
+    for (x, y, c) in [(-120, -110, ROSE), (95, -95, GOLD), (-40, -150, (210, 120, 120)), (60, -260, ROSE),
+                      (-75, -270, GOLD), (10, -385, ROSE), (150, -60, ROSE_D), (-170, -70, GOLD)]:
+        r = 17 * sc; d.ellipse(P(cx + x * sc - r, base + y * sc - r, cx + x * sc + r, base + y * sc + r), fill=c)
+    sparkle(d, cx, base - 570 * sc, 46 * sc, GOLD)
+    return img
+
+
+def gift_box(d, x, y, w, h, body, ribbon):
+    d.rounded_rectangle(P(x, y, x + w, y + h), radius=8 * S, fill=body)
+    d.rounded_rectangle(P(x - 8, y - 4, x + w + 8, y + 26), radius=8 * S, fill=body)
+    d.rectangle(P(x + w / 2 - 10, y - 4, x + w / 2 + 10, y + h), fill=ribbon)
+    d.ellipse(P(x + w / 2 - 38, y - 34, x + w / 2 - 4, y), fill=ribbon)
+    d.ellipse(P(x + w / 2 + 4, y - 34, x + w / 2 + 38, y), fill=ribbon)
+
+
+def christmas(out):
+    """Christmas (25 Dec): warm greeting, no hard selling."""
+    img = Image.new("RGBA", (W, H), CREAM + (255,))
+    img = _header(img, "25 December", "Merry Christmas", "Shubho Boro Din", band=ROSE, date_fill=(246, 222, 218),
+                  sub_fill=(252, 236, 232), title_size=88)
+    d = ImageDraw.Draw(img)
+    for (x, y, r) in [(120, 120, 10), (960, 140, 12), (110, 420, 7), (970, 420, 8)]:
+        sparkle(d, x, y, r, (255, 236, 200))
+    d.ellipse(P(540 - 340, 790 - 200, 540 + 340, 790 + 195), fill=(240, 232, 226))
+    img = xmas_tree(img, 540, 975, 0.68); d = ImageDraw.Draw(img)
+    gift_box(d, 250, 880, 110, 85, ROSE, GOLD_L)
+    gift_box(d, 735, 900, 95, 65, SAGE, (255, 255, 255))
+    gift_box(d, 840, 915, 70, 50, GOLD, ROSE_D)
+    for (x, y, r) in [(170, 640, 14), (910, 610, 12), (150, 860, 9), (960, 820, 10)]:
+        sparkle(d, x, y, r, GOLD)
+    img = _footer(img, ["Wishing you and your family a joyful Christmas,", "filled with love, peace and togetherness."],
+                  "With warm wishes from Everyday Cart", y=1040)
+    return rf.finish(img, out)
+
+
+def offer_year_end():
+    """Year-End / New Year 2027 offer draft: extra 10% off, code ECNY27, 25 to 31 Dec 2026."""
+    HQ = rf.HQ; im = rf.im
+    items = [dict(img=im(HQ + "03.png"), name="Proove Intro Pro ANC Earbuds", short="Proove Intro Pro", price=2300, accent=(232, 238, 229)),
+             dict(img=im(HQ + "04.png"), name="Oraimo Necklace Lite", short="Necklace Lite", price=1300, accent=(226, 236, 244)),
+             dict(img=im(HQ + "10.png"), name="Awei T108 Earbuds", short="Awei T108", price=950, accent=(250, 238, 205)),
+             dict(img=im(HQ + "06.png"), name="22\" Big Teddy Bear", short="22\" Teddy Bear", price=1150, accent=(246, 228, 230))]
+    offer_teaser("01_year_end_teaser", items, 10, "ECNY27", "25 to 31 December", big=["BYE 2026", "HELLO 2027"],
+                 big_size=104, big_y=140, sub="YEAR-END SALE", tag="NEW YEAR")
+    offer_grid("02_year_end_deals", items, 10, "ECNY27", "25 to 31 Dec", tag="YEAR-END SALE",
+               title="Year-End Deals: Extra 10% OFF", word="Extra ")
+
+
 if __name__ == "__main__":
     rf.OUTDIR = sys.argv[1] if len(sys.argv) > 1 else rf.OUTDIR
     os.makedirs(rf.OUTDIR, exist_ok=True)
@@ -382,4 +442,6 @@ if __name__ == "__main__":
     elif len(sys.argv) > 2 and sys.argv[2] == "1212": offer_12_12()
     elif len(sys.argv) > 2 and sys.argv[2] == "intellectuals": intellectuals_day("2026-12-14-martyred-intellectuals-day")
     elif len(sys.argv) > 2 and sys.argv[2] == "victory": victory_day("2026-12-16-victory-day")
+    elif len(sys.argv) > 2 and sys.argv[2] == "xmas": christmas("2026-12-25-christmas")
+    elif len(sys.argv) > 2 and sys.argv[2] == "yearend": offer_year_end()
     else: print("usage: render_greeting.py OUTDIR 1111|bf|afd|rokeya|1212")
