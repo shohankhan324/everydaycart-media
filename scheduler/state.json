@@ -4598,14 +4598,14 @@
   },
   "2026-12-14-oraimo-spacebuds-neo-plus-earbuds-postage-stamp": {
     "facebook": {
-      "attempts": 2,
+      "attempts": 3,
       "error": "An unexpected error has occurred. Please retry your request later. (code 2, subcode None)",
-      "status": "retry"
+      "status": "failed"
     },
     "instagram": {
-      "attempts": 2,
+      "attempts": 3,
       "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
-      "status": "retry"
+      "status": "failed"
     }
   }
 }
