@@ -1,5 +1,6 @@
-2026-12-15T05:52:14+00:00 mode=run
-Now 2026-12-15T05:52+00:00 UTC. Due: 1. Upcoming: 6.
-POST 2026-12-15-oraimo-watch-5-lite-calling-smartwatch-vending-machine (image, scheduled 2026-12-15T11:30:00+06:00)
-  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
-Next: 2026-12-15-baby-feeding-picks-minitree-120ml-mumpot-wide-neck-vending at 2026-12-15T13:30:00+06:00
+2026-12-15T07:30:30+00:00 mode=run
+Now 2026-12-15T07:30+00:00 UTC. Due: 1. Upcoming: 5.
+POST 2026-12-15-baby-feeding-picks-minitree-120ml-mumpot-wide-neck-vending (image, scheduled 2026-12-15T13:30:00+06:00)
+  facebook: published https://www.facebook.com/1155560334313168_122150413641382754
+  instagram: ERROR (1/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+Next: 2026-12-15-have-a-good-time-tumbler-750ml-paper-cut-winter-night at 2026-12-15T16:30:00+06:00
