@@ -8,6 +8,15 @@ Graph API): adding entries to `scheduler/queue.json` and pushing to `main` is al
 
 ## Hard rules (from the owner)
 
+- **Product first design (owner, 17 Dec 2026: "focus on product mainly so people can easily understand").** Use
+  `tools/render_product.py` (PF single, PG collection; example `tools/pf_2026_12_17.py`) for every post: the product big
+  and centred on a plain soft background, clear product name on top, one short benefit line, a big price badge, three
+  short feature chips, the Bangla line and the order bar. No scenes or props (carts, phones, machines, boards) that
+  compete with the product. "A different design every day" now means different colours and products, not new gimmicks.
+- **One top demand item every day (owner, 17 Dec 2026).** One of the daily posts (the 20:00 peak slot) is always a
+  product with the most views and demand. Use the list in `posts/top_demand.json` (rotate through it, still in stock);
+  refresh it from Metricool post reach, link clicks and comments when those numbers become meaningful.
+
 - **Flat designs only**, no 3D. Top-notch, clean finishing: look at every rendered image close up before queueing.
 - **Logo on every post and Reel**, small, in a corner (the toolkit templates already do this). Since 10 Nov 2026 the logo is
   the "everydaycart" wordmark in `tools/assets/logo.png`; never use the old bag logo (`logo_old.png`).
