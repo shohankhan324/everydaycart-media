@@ -1,5 +1,5 @@
-2026-12-17T10:30:47+00:00 mode=run
-Now 2026-12-17T10:30+00:00 UTC. Due: 1. Upcoming: 3.
+2026-12-17T10:42:07+00:00 mode=run
+Now 2026-12-17T10:42+00:00 UTC. Due: 1. Upcoming: 3.
 POST 2026-12-17-winter-flask-cart-316-bottle-tumbler-860ml-big-mac-cup (image, scheduled 2026-12-17T16:30:00+06:00)
-  instagram: ERROR (2/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
 Next: 2026-12-17-oraimo-spacebox-speaker-light-show-phone-shop at 2026-12-17T20:00:00+06:00
