@@ -1,5 +1,6 @@
-2026-12-17T07:52:20+00:00 mode=run
-Now 2026-12-17T07:52+00:00 UTC. Due: 1. Upcoming: 4.
-POST 2026-12-17-kodomo-baby-lotion-powder-180ml-phone-shop (image, scheduled 2026-12-17T13:30:00+06:00)
-  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
-Next: 2026-12-17-winter-flask-cart-316-bottle-tumbler-860ml-big-mac-cup at 2026-12-17T16:30:00+06:00
+2026-12-17T10:30:23+00:00 mode=run
+Now 2026-12-17T10:30+00:00 UTC. Due: 1. Upcoming: 3.
+POST 2026-12-17-winter-flask-cart-316-bottle-tumbler-860ml-big-mac-cup (image, scheduled 2026-12-17T16:30:00+06:00)
+  facebook: published https://www.facebook.com/1155560334313168_122150784003382754
+  instagram: ERROR (1/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+Next: 2026-12-17-oraimo-spacebox-speaker-light-show-phone-shop at 2026-12-17T20:00:00+06:00
