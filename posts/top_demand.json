@@ -2,12 +2,39 @@
   "rule": "Owner, 17 Dec 2026: post 1 top demand item every day (20:00 slot). Owner named thermal flasks and tumblers as the top demand category. Rotate through these (in stock only), one per day, product first design (render_product PF). Prices from products/products.json.",
   "category": "thermal flasks and tumblers",
   "rotation": [
-    {"product_id": 532, "name": "Big Mac 316 Stainless Steel Thermos Cup 1000 ml", "cutout": "tools/cutouts/hq/15.png"},
-    {"product_id": 493, "name": "316 Stainless Steel Thermal Bottle 700 ml", "cutout": "tools/cutouts/hq/17.png"},
-    {"product_id": 520, "name": "Premium Thermal Tumbler 860 ml", "cutout": "tools/cutouts/hq/16.png"},
-    {"product_id": 794, "name": "Have a Good Time Insulated Steel Thermal Tumbler 750 ml", "cutout": "tools/cutouts/flat/hgt_tumbler.png"},
-    {"product_id": 328, "name": "Premium Thermal Water Bottle", "cutout": "tools/cutouts/hq/18.png"},
-    {"product_id": 91, "name": "Smart LED Temperature Display Thermal Bottle 500 ml", "cutout": "tools/cutouts/hq/19.png"}
+    {
+      "product_id": 532,
+      "name": "Big Mac 316 Stainless Steel Thermos Cup 1000 ml",
+      "cutout": "tools/cutouts/hq/15.png"
+    },
+    {
+      "product_id": 493,
+      "name": "316 Stainless Steel Thermal Bottle 700 ml",
+      "cutout": "tools/cutouts/hq/17.png"
+    },
+    {
+      "product_id": 520,
+      "name": "Premium Thermal Tumbler 860 ml",
+      "cutout": "tools/cutouts/hq/16.png"
+    },
+    {
+      "product_id": 794,
+      "name": "Have a Good Time Insulated Steel Thermal Tumbler 750 ml",
+      "cutout": "tools/cutouts/flat/hgt_tumbler.png"
+    },
+    {
+      "product_id": 328,
+      "name": "Premium Thermal Water Bottle",
+      "cutout": "tools/cutouts/hq/18.png"
+    },
+    {
+      "product_id": 91,
+      "name": "Smart LED Temperature Display Thermal Bottle 500 ml",
+      "cutout": "tools/cutouts/hq/19.png"
+    }
   ],
-  "last_featured": {"2026-12-17": 532}
+  "last_featured": {
+    "2026-12-17": 532,
+    "2026-12-18": 493
+  }
 }
