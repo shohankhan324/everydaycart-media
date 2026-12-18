@@ -4915,5 +4915,19 @@
       "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
       "status": "failed"
     }
+  },
+  "2026-12-18-gift-ideas-under-1000-elephant-plush-massage-gun-awei-t108": {
+    "facebook": {
+      "status": "published",
+      "id": "1155560334313168_122150970945382754",
+      "url": "https://www.facebook.com/1155560334313168_122150970945382754",
+      "at": "2026-12-18T10:30:24+00:00",
+      "error": null
+    },
+    "instagram": {
+      "attempts": 1,
+      "error": "Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
+      "status": "retry"
+    }
   }
 }
