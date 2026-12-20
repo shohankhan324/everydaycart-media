@@ -419,6 +419,51 @@ def christmas(out):
     return rf.finish(img, out)
 
 
+def firework(d, cx, cy, r, col, n=14):
+    """Flat firework burst: radiating rounded strokes with dot tips."""
+    for k in range(n):
+        a = math.radians(k * 360 / n)
+        x1, y1 = cx + r * 0.32 * math.cos(a), cy + r * 0.32 * math.sin(a)
+        x2, y2 = cx + r * 0.86 * math.cos(a), cy + r * 0.86 * math.sin(a)
+        d.line([P(x1, y1), P(x2, y2)], fill=col, width=int(7 * S))
+        d.ellipse(P(x2 - 6, y2 - 6, x2 + 6, y2 + 6), fill=col)
+        tx, ty = cx + r * math.cos(a), cy + r * math.sin(a)
+        d.ellipse(P(tx - 4, ty - 4, tx + 4, ty + 4), fill=col)
+
+
+def balloon(d, cx, cy, rx, ry, col, hi):
+    d.line([P(cx, cy + ry + 10), P(cx - 12, cy + ry + 70), P(cx + 6, cy + ry + 130)], fill=(180, 168, 160), width=int(3 * S))
+    d.polygon([P(cx - 9, cy + ry + 14), P(cx + 9, cy + ry + 14), P(cx, cy + ry - 2)], fill=col)
+    d.ellipse(P(cx - rx, cy - ry, cx + rx, cy + ry), fill=col)
+    d.ellipse(P(cx - rx * 0.55, cy - ry * 0.65, cx - rx * 0.2, cy - ry * 0.2), fill=hi)
+
+
+def new_year(out):
+    """New Year's Day (1 Jan 2027): cheerful greeting with thanks, no selling on the card."""
+    img = Image.new("RGBA", (W, H), CREAM + (255,))
+    img = _header(img, "1 January 2027", "Happy New Year", "Welcome 2027", band=SAGE, title_size=88)
+    d = ImageDraw.Draw(img)
+    for (x, y, r) in [(120, 120, 10), (960, 140, 12), (110, 420, 7), (970, 420, 8)]:
+        sparkle(d, x, y, r, (255, 244, 214))
+    d.ellipse(P(540 - 350, 790 - 205, 540 + 350, 790 + 200), fill=(240, 232, 226))
+    firework(d, 305, 665, 90, GOLD); firework(d, 780, 660, 80, ROSE, 12); firework(d, 545, 640, 48, SAGE, 10)
+    # big 2027
+    ft = f("Poppins-Bold.ttf", 210); t = "2027"; tw = d.textlength(t, font=ft) / S
+    d.text(P(540 - tw / 2 + 6, 700 + 6), t, font=ft, fill=(222, 206, 198))
+    d.text(P(540 - tw / 2, 700), t, font=ft, fill=ROSE_D)
+    balloon(d, 175, 760, 46, 58, ROSE, (232, 190, 188)); balloon(d, 905, 770, 42, 54, SAGE, (170, 190, 164))
+    import random; rnd = random.Random(27)
+    for _ in range(46):
+        x = rnd.uniform(220, 860); y = rnd.uniform(770, 975)
+        if 520 < y < 920 and 300 < x < 780: continue
+        c = rnd.choice([GOLD, ROSE, SAGE, GOLD_L, ROSE_D]); s = rnd.uniform(5, 9)
+        if rnd.random() < 0.5: d.ellipse(P(x - s, y - s, x + s, y + s), fill=c)
+        else: d.rounded_rectangle(P(x - s * 1.4, y - s * 0.6, x + s * 1.4, y + s * 0.6), radius=3 * S, fill=c)
+    img = _footer(img, ["Thank you for shopping with us in 2026.", "Wishing you a happy, healthy and successful 2027!"],
+                  "With warm wishes from Everyday Cart", y=1040)
+    return rf.finish(img, out)
+
+
 def offer_year_end():
     """Year-End / New Year 2027 offer draft: extra 10% off, code ECNY27, 25 to 31 Dec 2026."""
     HQ = rf.HQ; im = rf.im
@@ -444,4 +489,5 @@ if __name__ == "__main__":
     elif len(sys.argv) > 2 and sys.argv[2] == "victory": victory_day("2026-12-16-victory-day")
     elif len(sys.argv) > 2 and sys.argv[2] == "xmas": christmas("2026-12-25-christmas")
     elif len(sys.argv) > 2 and sys.argv[2] == "yearend": offer_year_end()
+    elif len(sys.argv) > 2 and sys.argv[2] == "newyear": new_year("2027-01-01-new-year")
     else: print("usage: render_greeting.py OUTDIR 1111|bf|afd|rokeya|1212")
