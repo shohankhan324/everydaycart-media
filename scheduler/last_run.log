@@ -1,5 +1,6 @@
-2026-12-25T14:22:20+00:00 mode=run
-Now 2026-12-25T14:22+00:00 UTC. Due: 1. Upcoming: 2.
-POST 2026-12-25-premium-thermal-tumbler-860ml-top-demand (image, scheduled 2026-12-25T20:00:00+06:00)
-  instagram: ERROR (3/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
-Next: 2026-12-25-forkan-trolley-luggage-holiday-trip-product-first at 2026-12-25T21:30:00+06:00
+2026-12-25T15:30:32+00:00 mode=run
+Now 2026-12-25T15:30+00:00 UTC. Due: 1. Upcoming: 1.
+POST 2026-12-25-forkan-trolley-luggage-holiday-trip-product-first (image, scheduled 2026-12-25T21:30:00+06:00)
+  facebook: published https://www.facebook.com/1155560334313168_122152410087382754
+  instagram: ERROR (1/3) Unsupported post request. Object with ID '17841441564973760' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)
+Next: 2027-01-01-new-year at 2027-01-01T09:00:00+06:00
