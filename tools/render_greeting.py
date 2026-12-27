@@ -545,6 +545,19 @@ def shab_e_meraj(out):
     return rf.finish(img, out)
 
 
+def offer_winter_ny():
+    """New Year Winter Deals draft: extra 10% off, code ECWIN27, 1 to 7 Jan 2027."""
+    HQ = rf.HQ; im = rf.im
+    items = [dict(img=im(HQ + "26.png"), name="Insulated Lunch Box 2.6L", short="Lunch Box 2.6L", price=3000, accent=(246, 236, 222)),
+             dict(img=im(HQ + "32.png"), name="Steel Water Pot", short="Steel Water Pot", price=1000, accent=(226, 236, 244)),
+             dict(img=im(HQ + "18.png"), name="Thermal Bottle 600 ml", short="Thermal Bottle", price=800, accent=(232, 238, 229)),
+             dict(img=im(HQ + "27.png"), name="Portable BBQ Grill", short="BBQ Grill", price=5500, accent=(246, 228, 230))]
+    offer_teaser("01_winter_deals_teaser", items, 10, "ECWIN27", "1 to 7 January 2027", big=["WINTER", "DEALS"],
+                 big_size=120, big_y=135, sub="NEW YEAR WEEK SALE", tag="NEW YEAR")
+    offer_grid("02_winter_deals_grid", items, 10, "ECWIN27", "1 to 7 Jan", tag="WINTER DEALS",
+               title="Winter Deals: Extra 10% OFF", word="Extra ")
+
+
 if __name__ == "__main__":
     rf.OUTDIR = sys.argv[1] if len(sys.argv) > 1 else rf.OUTDIR
     os.makedirs(rf.OUTDIR, exist_ok=True)
@@ -559,4 +572,5 @@ if __name__ == "__main__":
     elif len(sys.argv) > 2 and sys.argv[2] == "yearend": offer_year_end()
     elif len(sys.argv) > 2 and sys.argv[2] == "newyear": new_year("2027-01-01-new-year")
     elif len(sys.argv) > 2 and sys.argv[2] == "meraj": shab_e_meraj("2027-01-05-shab-e-meraj")
+    elif len(sys.argv) > 2 and sys.argv[2] == "winter": offer_winter_ny()
     else: print("usage: render_greeting.py OUTDIR 1111|bf|afd|rokeya|1212")
