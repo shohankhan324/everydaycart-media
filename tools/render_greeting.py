@@ -477,6 +477,74 @@ def offer_year_end():
                title="Year-End Deals: Extra 10% OFF", word="Extra ")
 
 
+def crescent(d, cx, cy, r, col, bg=None, off=0.34):
+    """True crescent drawn through a mask (no background-coloured cut-out disc)."""
+    img = d._image
+    m = Image.new("L", img.size, 0); md = ImageDraw.Draw(m)
+    md.ellipse(P(cx - r, cy - r, cx + r, cy + r), fill=255)
+    ox = cx + r * off; oy = cy - r * off * 0.55; rr = r * 0.86
+    md.ellipse(P(ox - rr, oy - rr, ox + rr, oy + rr), fill=0)
+    img.paste(Image.new("RGBA", img.size, col + (255,)), (0, 0), m)
+
+
+def lantern(img, x, top, y, col, sc=1.0):
+    img = glow(img, x, y + 40 * sc, 46 * sc, GOLD_L, 150); d = ImageDraw.Draw(img)
+    d.line([P(x, top), P(x, y)], fill=(176, 166, 158), width=int(2 * S))
+    d.polygon([P(x - 16 * sc, y + 12 * sc), P(x, y - 4 * sc), P(x + 16 * sc, y + 12 * sc)], fill=col)
+    d.rounded_rectangle(P(x - 22 * sc, y + 12 * sc, x + 22 * sc, y + 70 * sc), radius=8 * S, fill=col)
+    d.rounded_rectangle(P(x - 13 * sc, y + 22 * sc, x + 13 * sc, y + 60 * sc), radius=6 * S, fill=GOLD_L)
+    d.polygon([P(x - 22 * sc, y + 70 * sc), P(x + 22 * sc, y + 70 * sc), P(x, y + 88 * sc)], fill=col)
+    return img
+
+
+def mosque(d, cx, base, col, win):
+    # main hall
+    d.rectangle(P(cx - 230, base - 150, cx + 230, base), fill=col)
+    # central dome with drum and finial
+    d.rectangle(P(cx - 105, base - 200, cx + 105, base - 150), fill=col)
+    d.pieslice(P(cx - 120, base - 330, cx + 120, base - 90), 180, 360, fill=col)
+    d.polygon([P(cx - 34, base - 300), P(cx, base - 345), P(cx + 34, base - 300)], fill=col)
+    d.line([P(cx, base - 345), P(cx, base - 378)], fill=col, width=int(5 * S))
+    crescent(d, cx, base - 392, 15, GOLD, (240, 232, 226), off=0.42)
+    # small side domes
+    for sx in (-160, 160):
+        d.pieslice(P(cx + sx - 52, base - 200, cx + sx + 52, base - 100), 180, 360, fill=col)
+    # minarets
+    for mx in (-290, 290):
+        d.rectangle(P(cx + mx - 22, base - 330, cx + mx + 22, base), fill=col)
+        d.rounded_rectangle(P(cx + mx - 32, base - 250, cx + mx + 32, base - 234), radius=6 * S, fill=col)
+        d.polygon([P(cx + mx - 26, base - 330), P(cx + mx, base - 392), P(cx + mx + 26, base - 330)], fill=col)
+    # arched doors and windows
+    def arch(x, y, w, h, c):
+        d.rectangle(P(x - w / 2, y - h + w / 2, x + w / 2, y), fill=c)
+        d.pieslice(P(x - w / 2, y - h, x + w / 2, y - h + w), 180, 360, fill=c)
+    arch(cx, base, 74, 112, win)
+    for ax in (-150, -88, 88, 150):
+        arch(cx + ax, base - 40, 36, 66, win)
+    d.rectangle(P(cx - 320, base, cx + 320, base + 14), fill=ROSE_D)
+
+
+def shab_e_meraj(out):
+    """Shab-e-Meraj (night of 5 Jan 2027): respectful greeting, no selling."""
+    img = Image.new("RGBA", (W, H), CREAM + (255,))
+    img = _header(img, "Night of 5 January", "Shab-e-Meraj", "Laylat al-Mi'raj  \u2022  27 Rajab 1448", band=SAGE, title_size=90)
+    d = ImageDraw.Draw(img)
+    for (x, y, r) in [(120, 120, 10), (960, 150, 12), (110, 420, 7), (970, 420, 8)]:
+        sparkle(d, x, y, r, (255, 244, 214))
+    BG = (240, 232, 226)
+    d.ellipse(P(540 - 360, 800 - 215, 540 + 360, 800 + 205), fill=BG)
+    img = glow(img, 690, 690, 70, GOLD_L, 110); d = ImageDraw.Draw(img)
+    crescent(d, 690, 690, 50, GOLD)
+    for (x, y, r) in [(340, 650, 13), (780, 790, 9), (395, 740, 8), (612, 628, 7), (150, 860, 9), (930, 870, 8)]:
+        sparkle(d, x, y, r, GOLD)
+    mosque(d, 540, 985, SAGE, (232, 240, 228))
+    for (x, y, c) in [(175, 640, ROSE), (905, 610, ROSE_D)]:
+        img = lantern(img, x, 560, y, c, 1.0)
+    img = _footer(img, ["May this blessed night bring peace, mercy", "and blessings to you and your family."],
+                  "With respect from Everyday Cart", y=1050)
+    return rf.finish(img, out)
+
+
 if __name__ == "__main__":
     rf.OUTDIR = sys.argv[1] if len(sys.argv) > 1 else rf.OUTDIR
     os.makedirs(rf.OUTDIR, exist_ok=True)
@@ -490,4 +558,5 @@ if __name__ == "__main__":
     elif len(sys.argv) > 2 and sys.argv[2] == "xmas": christmas("2026-12-25-christmas")
     elif len(sys.argv) > 2 and sys.argv[2] == "yearend": offer_year_end()
     elif len(sys.argv) > 2 and sys.argv[2] == "newyear": new_year("2027-01-01-new-year")
+    elif len(sys.argv) > 2 and sys.argv[2] == "meraj": shab_e_meraj("2027-01-05-shab-e-meraj")
     else: print("usage: render_greeting.py OUTDIR 1111|bf|afd|rokeya|1212")
