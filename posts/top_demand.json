@@ -15,7 +15,7 @@
     {
       "product_id": 520,
       "name": "Premium Thermal Tumbler 860 ml",
-      "cutout": "tools/cutouts/hq/16.png"
+      "cutout": "tools/cutouts/hq/16b.png"
     },
     {
       "product_id": 794,
@@ -47,6 +47,7 @@
     "2026-12-27": 328,
     "2026-12-28": 91,
     "2026-12-29": 532,
-    "2026-12-30": 493
+    "2026-12-30": 493,
+    "2026-12-31": 520
   }
 }
